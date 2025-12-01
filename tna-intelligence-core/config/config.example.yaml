@@ -1,0 +1,116 @@
+# TNA Intelligence Core Configuration
+# Copy this file to config.yaml and update with your credentials
+
+# Model Configuration
+model:
+  provider: "ollama"  # Options: ollama, transformers, custom
+  model_name: "mistral:7b"  # For Ollama: mistral:7b, phi3, qwen2.5:7b
+  # For transformers, specify:
+  # model_path: "/path/to/model"
+  # device: "cuda"  # or "cpu"
+  
+  # QLoRA Fine-tuning settings
+  fine_tuning:
+    enabled: false
+    adapter_path: null
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.1
+
+# Embedding Configuration
+embeddings:
+  provider: "model"  # Options: model, sentence-transformers
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"  # If using sentence-transformers
+  dimension: 384
+
+# Vector Database Configuration
+vector_db:
+  provider: "chroma"  # Options: chroma, lancedb, milvus
+  persist_directory: "./data/vector_db"
+  collection_name: "tna_intelligence"
+  
+  # Chroma-specific
+  chroma:
+    host: "localhost"
+    port: 8000
+    
+  # LanceDB-specific
+  lancedb:
+    path: "./data/lancedb"
+    
+  # Milvus-specific
+  milvus:
+    host: "localhost"
+    port: 19530
+
+# Database Connectors
+databases:
+  clickhouse:
+    enabled: true
+    host: "localhost"
+    port: 8123
+    database: "default"
+    username: "default"
+    password: ""
+    use_native: false  # Use native protocol instead of HTTP
+    connection_pool_size: 10
+    
+  mysql:
+    enabled: true
+    host: "localhost"
+    port: 3306
+    database: "tnaflix"
+    username: "root"
+    password: ""
+    connection_pool_size: 10
+    charset: "utf8mb4"
+
+# RAG Configuration
+rag:
+  chunk_size: 512
+  chunk_overlap: 50
+  top_k: 5
+  similarity_threshold: 0.7
+  batch_index_size: 1000
+
+# Caching Configuration
+cache:
+  enabled: true
+  provider: "memory"  # Options: memory, redis
+  ttl: 3600  # Time-to-live in seconds
+  
+  # Redis-specific
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+
+# Agent Configuration
+agents:
+  dataset_intelligence:
+    enabled: true
+    max_iterations: 10
+    timeout: 300  # seconds
+    
+  metadata:
+    enabled: true
+    
+  pattern:
+    enabled: true
+    
+  tag_suggestion:
+    enabled: true
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  log_level: "info"
+  cors_origins: ["*"]
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/tna_intelligence.log"
