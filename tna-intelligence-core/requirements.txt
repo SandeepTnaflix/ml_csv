@@ -1,0 +1,81 @@
+# TNA Intelligence Core - Requirements
+
+# Core
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Async
+aiohttp>=3.9.0
+asyncio>=3.4.3
+aiomysql>=0.2.0
+asyncmy>=0.2.9
+
+# Database Connectors
+clickhouse-driver>=0.2.6
+clickhouse-connect>=0.6.23
+aiomysql>=0.2.0
+redis>=5.0.0
+aioredis>=2.0.1
+
+# LLM & Embeddings
+transformers>=4.36.0
+torch>=2.1.0
+sentence-transformers>=2.2.2
+accelerate>=0.25.0
+bitsandbytes>=0.41.0
+peft>=0.7.0
+
+# Vector Stores
+chromadb>=0.4.22
+lancedb>=0.4.0
+
+# RAG & Retrieval
+langchain>=0.1.0
+langchain-community>=0.0.13
+faiss-cpu>=1.7.4
+rank-bm25>=0.2.2
+
+# API
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+
+# Utilities
+httpx>=0.26.0
+requests>=2.31.0
+tenacity>=8.2.3
+tqdm>=4.66.0
+click>=8.1.7
+
+# Logging & Monitoring
+structlog>=24.1.0
+prometheus-client>=0.19.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.1.0
+pyarrow>=14.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+httpx>=0.26.0
+
+# Type Checking & Linting
+mypy>=1.8.0
+ruff>=0.1.0
+black>=24.0.0
+
+# Optional: vLLM for fast inference (requires CUDA)
+# vllm>=0.2.0
+
+# Optional: For Nextcloud integration
+# webdavclient3>=3.14.6
+
+# Optional: For GitHub integration
+# PyGithub>=2.1.1

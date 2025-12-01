@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # TNA Intelligence Core API
+  tna-intelligence:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - MODEL_PROVIDER=local
+      - MODEL_NAME=mistral-7b-instruct-v0.2
+      - MYSQL_HOST=mysql
+      - CLICKHOUSE_HOST=clickhouse
+      - REDIS_HOST=redis
+      - VECTOR_STORE_BACKEND=chroma
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./config:/app/config
+    depends_on:
+      - mysql
+      - clickhouse
+      - redis
+    restart: unless-stopped
+
+  # MySQL for metadata
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: tnaflix
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: unless-stopped
+
+  # ClickHouse for analytics
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    ports:
+      - "8123:8123"  # HTTP
+      - "9000:9000"  # Native
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    environment:
+      - CLICKHOUSE_DB=analytics
+    restart: unless-stopped
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  clickhouse_data:
+  redis_data:
