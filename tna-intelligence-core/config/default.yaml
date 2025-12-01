@@ -1,0 +1,196 @@
+# TNA Intelligence Core - Default Configuration
+# ==============================================
+# All modules are swappable via this configuration
+
+# Application Settings
+app:
+  name: "TNA Intelligence Core"
+  version: "0.1.0"
+  debug: false
+  log_level: "INFO"
+
+# Model Configuration
+model:
+  # LLM Provider: mistral, phi, qwen, openai, huggingface
+  llm:
+    provider: "huggingface"
+    model_name: "mistralai/Mistral-7B-Instruct-v0.2"
+    device: "auto"  # auto, cuda, cpu, mps
+    quantization: "4bit"  # none, 4bit, 8bit
+    max_tokens: 4096
+    temperature: 0.7
+    top_p: 0.9
+    
+  # Embedding Provider: sentence-transformers, openai, huggingface
+  embedding:
+    provider: "sentence-transformers"
+    model_name: "all-MiniLM-L6-v2"
+    device: "auto"
+    batch_size: 32
+    normalize: true
+
+# Vector Store Configuration
+vector_store:
+  # Provider: chroma, lancedb, milvus
+  provider: "chroma"
+  
+  chroma:
+    persist_directory: "./data/chroma"
+    collection_name: "tna_embeddings"
+    
+  lancedb:
+    uri: "./data/lancedb"
+    table_name: "tna_embeddings"
+    
+  milvus:
+    host: "localhost"
+    port: 19530
+    collection_name: "tna_embeddings"
+
+# Database Connectors
+connectors:
+  clickhouse:
+    host: "localhost"
+    port: 8123
+    database: "tnaflix"
+    user: "default"
+    password: ""
+    secure: false
+    # Connection pool settings
+    pool_size: 10
+    timeout: 30
+    # Query optimization
+    max_rows_per_query: 100000
+    use_numpy: true
+    
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "tnaflix"
+    user: "root"
+    password: ""
+    charset: "utf8mb4"
+    # Connection pool settings
+    pool_size: 10
+    pool_recycle: 3600
+    
+  nextcloud:
+    url: "https://nextcloud.example.com"
+    username: ""
+    password: ""
+    root_path: "/tna-data"
+    
+  github:
+    token: ""
+    org: "tnaflix"
+    repo: "data"
+
+# RAG Configuration
+rag:
+  # Chunking settings
+  chunk_size: 512
+  chunk_overlap: 50
+  
+  # Retrieval settings
+  retriever:
+    top_k: 5
+    similarity_threshold: 0.7
+    rerank: true
+    
+  # Generation settings
+  generator:
+    max_context_length: 4096
+    include_sources: true
+
+# Caching Configuration
+cache:
+  enabled: true
+  # Provider: redis, disk, memory
+  provider: "disk"
+  
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+    password: ""
+    ttl: 3600
+    
+  disk:
+    directory: "./data/cache"
+    size_limit: 10737418240  # 10GB
+
+# Agent Configuration
+agents:
+  # Dataset Intelligence Agent (MVP)
+  dataset_intelligence:
+    enabled: true
+    description: "Analyzes datasets and provides insights"
+    max_iterations: 5
+    tools:
+      - "query_metadata"
+      - "query_patterns"
+      - "analyze_correlations"
+      - "suggest_tags"
+      
+  # Metadata Agent
+  metadata:
+    enabled: true
+    description: "Analyzes video metadata"
+    
+  # Pattern Agent
+  pattern:
+    enabled: true
+    description: "Analyzes view patterns and heatmaps"
+    
+  # Tag Suggestion Agent
+  tag_suggestion:
+    enabled: true
+    description: "Suggests tags based on content analysis"
+    
+  # Synonym Cluster Agent
+  synonym_cluster:
+    enabled: false
+    description: "Clusters synonyms and related terms"
+
+# Indexing Configuration
+indexing:
+  # Batch processing
+  batch_size: 1000
+  max_workers: 4
+  
+  # Pre-computed tables
+  materialized_views:
+    - "video_metadata_summary"
+    - "view_patterns_daily"
+    - "heatmap_aggregates"
+    
+  # Embedding index settings
+  embedding_index:
+    update_interval: 3600  # seconds
+    incremental: true
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  cors_origins:
+    - "http://localhost:3000"
+    - "https://tnaflix.com"
+  rate_limit: 100  # requests per minute
+  
+# Logging Configuration
+logging:
+  format: "json"  # json, text
+  level: "INFO"
+  file: "./logs/tna-intelligence.log"
+  max_size: 104857600  # 100MB
+  backup_count: 5
+
+# Feature Flags
+features:
+  async_ingestion: true
+  query_caching: true
+  result_caching: true
+  auto_reindex: false
+  gpu_acceleration: true

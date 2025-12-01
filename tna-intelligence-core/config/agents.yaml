@@ -1,0 +1,101 @@
+# TNA Intelligence Core - Agent Configuration
+# =============================================
+
+# Dataset Intelligence Agent (MVP)
+dataset_intelligence:
+  enabled: true
+  name: "Dataset Intelligence Agent"
+  description: "Analyzes video datasets and provides insights"
+  
+  # Agent behavior
+  max_iterations: 5
+  temperature: 0.7
+  
+  # Available tools
+  tools:
+    - query_metadata
+    - query_patterns
+    - get_heatmap
+    - analyze_correlations
+    - detect_anomalies
+    - suggest_tags
+    - get_dataset_summary
+  
+  # System prompt customization
+  system_prompt: |
+    You are the Dataset Intelligence Agent for TNAflix.
+    Your role is to analyze video metadata, view patterns, heatmaps, and engagement data.
+    
+    When analyzing data:
+    - Be specific and cite data points
+    - Identify trends and patterns
+    - Note any anomalies or outliers
+    - Provide actionable insights
+    - Suggest next steps for analysts
+
+# Metadata Agent
+metadata:
+  enabled: true
+  name: "Metadata Agent"
+  description: "Analyzes video metadata quality"
+  
+  tools:
+    - get_metadata
+    - check_quality
+    - suggest_improvements
+  
+  focus_areas:
+    - title_quality
+    - description_completeness
+    - tag_relevance
+    - category_accuracy
+
+# Pattern Agent
+pattern:
+  enabled: true
+  name: "Pattern Agent"
+  description: "Analyzes view patterns and engagement"
+  
+  tools:
+    - get_view_trends
+    - get_peak_times
+    - get_engagement_metrics
+  
+  analysis_types:
+    - trend_analysis
+    - peak_detection
+    - engagement_scoring
+    - retention_analysis
+
+# Tag Suggestion Agent
+tag_suggestion:
+  enabled: true
+  name: "Tag Suggestion Agent"
+  description: "Suggests tags for videos"
+  
+  tools:
+    - get_existing_tags
+    - get_category_tags
+    - get_similar_video_tags
+    - generate_suggestions
+  
+  suggestion_sources:
+    - content_analysis
+    - similar_videos
+    - category_trends
+    - behavior_analysis
+  
+  # Tag quality settings
+  min_confidence: 0.7
+  max_suggestions: 10
+
+# Synonym Cluster Agent (Future)
+synonym_cluster:
+  enabled: false
+  name: "Synonym Cluster Agent"
+  description: "Clusters synonyms and related terms"
+  
+  tools:
+    - find_synonyms
+    - cluster_terms
+    - merge_suggestions
