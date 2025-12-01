@@ -1,0 +1,66 @@
+runtime:
+  environment: dev
+  log_level: INFO
+
+modules:
+  model: tna_intelligence_core.models.providers.open_source:QLoRAReadyModel
+  embedding: tna_intelligence_core.rag.embedding:DefaultEmbeddingProvider
+  vector_store: tna_intelligence_core.rag.vector_store:ChromaVectorStore
+  rag_pipeline: tna_intelligence_core.rag.rag_pipeline:RAGPipeline
+  dataset_agent: tna_intelligence_core.agents.dataset_intelligence_agent:DatasetIntelligenceAgent
+
+model_settings:
+  default_name: mistral-7b-instruct
+  temperature: 0.2
+
+connectors:
+  mysql:
+    class: tna_intelligence_core.connectors.mysql:MySQLConnector
+    params:
+      host: localhost
+      port: 3306
+      user: svc_tna
+      password: ${MYSQL_PASSWORD}
+      database: tnaflix
+      pool_size: 10
+  clickhouse:
+    class: tna_intelligence_core.connectors.clickhouse:ClickHouseConnector
+    params:
+      host: localhost
+      port: 8443
+      user: svc_tna
+      password: ${CLICKHOUSE_PASSWORD}
+      secure: true
+  nextcloud:
+    class: tna_intelligence_core.connectors.nextcloud:NextcloudConnector
+    params:
+      base_url: https://nextcloud.internal/api
+      token: ${NEXTCLOUD_TOKEN}
+
+rag:
+  collection: dataset_insights
+  embedding_dimension: 1536
+  similarity_metric: cosine
+  persist_path: /var/lib/tna/vector_store
+
+pipelines:
+  ingestion:
+    class: tna_intelligence_core.pipelines.ingestion_pipeline:AsyncIngestionPipeline
+    params:
+      batch_size: 5000
+      concurrency: 4
+  analysis:
+    class: tna_intelligence_core.pipelines.analysis_pipeline:AnalysisPipeline
+    params: {}
+
+agents:
+  dataset_intelligence:
+    inputs:
+      - video_id
+      - dataset_name
+    outputs:
+      - summary
+      - correlations
+      - anomalies
+      - suggested_tags
+      - next_steps
