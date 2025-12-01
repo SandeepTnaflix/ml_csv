@@ -1,0 +1,119 @@
+# TNA Intelligence Core Configuration
+# All modules are swappable via this configuration file
+
+# Model Configuration
+model:
+  provider: "mistral"  # Options: mistral, phi3, qwen
+  model_name: "mistralai/Mistral-7B-Instruct-v0.2"
+  device: "cuda"  # Options: cuda, cpu, auto
+  quantization: "4bit"  # Options: none, 4bit, 8bit (for QLoRA)
+  max_tokens: 2048
+  temperature: 0.7
+  use_function_calling: true
+
+# Embedding Configuration
+embedding:
+  provider: "sentence-transformers"  # Options: sentence-transformers, openai, huggingface
+  model_name: "all-MiniLM-L6-v2"
+  device: "cpu"  # Embeddings can run on CPU
+  batch_size: 32
+
+# Vector Database Configuration
+vector_store:
+  provider: "chroma"  # Options: chroma, lancedb, milvus
+  persist_directory: "./data/vector_db"
+  collection_name: "tna_intelligence"
+  distance_metric: "cosine"
+
+# Data Connectors
+connectors:
+  clickhouse:
+    enabled: true
+    host: "localhost"
+    port: 8123
+    database: "tnaflix"
+    user: "default"
+    password: ""
+    use_native: true  # Use native protocol for better performance
+    timeout: 30
+    max_pool_size: 10
+
+  mysql:
+    enabled: true
+    host: "localhost"
+    port: 3306
+    database: "tnaflix"
+    user: "root"
+    password: ""
+    pool_size: 10
+    max_overflow: 20
+
+  nextcloud:
+    enabled: false
+    url: "https://nextcloud.example.com"
+    username: ""
+    password: ""
+    timeout: 30
+
+  github:
+    enabled: false
+    token: ""
+    organization: ""
+    timeout: 30
+
+# RAG Pipeline Configuration
+rag:
+  chunk_size: 512
+  chunk_overlap: 50
+  top_k: 5
+  similarity_threshold: 0.7
+  enable_cache: true
+  cache_ttl: 3600  # seconds
+
+# Indexing Configuration
+indexing:
+  batch_size: 1000
+  workers: 4
+  enable_parallel: true
+  checkpoint_interval: 10000  # Save checkpoint every N records
+
+# Agent Configuration
+agents:
+  dataset_intelligence:
+    enabled: true
+    max_iterations: 10
+    enable_function_calling: true
+    enable_rag: true
+
+  metadata_agent:
+    enabled: false
+
+  pattern_agent:
+    enabled: false
+
+  tag_suggestion_agent:
+    enabled: false
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  enable_cors: true
+  cors_origins: ["*"]
+  rate_limit: 100  # requests per minute
+
+# Logging Configuration
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  format: "json"  # Options: json, text
+  file: "./logs/tna_intelligence.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# Performance Configuration
+performance:
+  enable_async: true
+  max_concurrent_requests: 100
+  request_timeout: 300  # seconds
+  enable_profiling: false
